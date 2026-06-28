@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Switch, Route, Router as WouterRouter } from "wouter";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
@@ -161,14 +161,60 @@ const facilities = [
 ];
 
 const facilityPhotos: Record<string, { src: string; label: string }> = {
-  "ICU": { src: icuImg, label: "ICU" },
+  ICU: { src: icuImg, label: "ICU" },
   "X-Ray": { src: xrayImg, label: "X-Ray" },
   "Operation Theatre": { src: otImg, label: "Operation Theatre" },
-  "Laboratory": { src: labImg, label: "Laboratory" },
+  Laboratory: { src: labImg, label: "Laboratory" },
   "Medical Shop": { src: medicalShopImg, label: "Medical Shop" },
-  "Ambulance": { src: ambulanceImg, label: "24/7 Service" },
+  Ambulance: { src: ambulanceImg, label: "24/7 Service" },
   "Lift Available": { src: liftImg, label: "Lift Available" },
 };
+
+function useCountUp(target: number, duration = 1800) {
+  const [count, setCount] = useState(0);
+  const ref = useRef<HTMLSpanElement>(null);
+  const started = useRef(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !started.current) {
+          started.current = true;
+          const start = performance.now();
+          const tick = (now: number) => {
+            const progress = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - progress, 3);
+            setCount(Math.floor(eased * target));
+            if (progress < 1) requestAnimationFrame(tick);
+            else setCount(target);
+          };
+          requestAnimationFrame(tick);
+        }
+      },
+      { threshold: 0.3 }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [target, duration]);
+  return { count, ref };
+}
+
+function StatCard({ value, suffix = "+", label, icon: Icon }: { value: number; suffix?: string; label: string; icon: React.ElementType }) {
+  const { count, ref } = useCountUp(value);
+  return (
+    <div className="flex flex-col items-center text-center">
+      <div className="flex items-baseline gap-0.5">
+        <span ref={ref} className="text-3xl lg:text-4xl font-extrabold text-white tabular-nums">{count}</span>
+        <span className="text-2xl font-extrabold text-white/80">{suffix}</span>
+      </div>
+      <div className="flex items-center gap-1 mt-1 text-white/70 text-xs font-medium">
+        <Icon className="w-3.5 h-3.5" />
+        {label}
+      </div>
+    </div>
+  );
+}
 
 function FadeIn({
   children,
@@ -238,7 +284,12 @@ function AppContent() {
             onClick={(e) => scrollTo(e, "#home")}
             className="flex items-center gap-2 z-50"
           >
-            <img src={logoImg} alt="Q9 Hospital Logo" className="h-12 w-auto object-contain" data-testid="img-nav-logo" />
+            <img
+              src={logoImg}
+              alt="Q9 Hospital Logo"
+              className="h-12 w-auto object-contain"
+              data-testid="img-nav-logo"
+            />
             <span className="text-sm font-semibold leading-tight text-foreground hidden sm:block border-l-2 border-primary/20 pl-2">
               Multi Specialty
               <br />
@@ -315,101 +366,230 @@ function AppContent() {
         {/* Hero Section */}
         <section
           id="home"
-          className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[90vh] bg-primary"
+          className="relative overflow-hidden min-h-screen flex flex-col"
+          style={{ background: "linear-gradient(135deg, hsl(214,70%,20%) 0%, hsl(214,70%,32%) 50%, hsl(214,60%,42%) 100%)" }}
         >
-          {/* Subtle background pattern */}
-          <div
-            className="absolute inset-0 opacity-10"
-            style={{
-              backgroundImage:
-                "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
-              backgroundSize: "40px 40px",
-            }}
-          ></div>
-          <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-blue-900 opacity-90"></div>
+          {/* Background grid pattern */}
+          <div className="absolute inset-0 opacity-[0.06]" style={{ backgroundImage: "linear-gradient(white 1px, transparent 1px), linear-gradient(90deg, white 1px, transparent 1px)", backgroundSize: "60px 60px" }} />
+          {/* Radial glow */}
+          <div className="absolute top-1/4 right-1/4 w-[600px] h-[600px] rounded-full opacity-20 blur-3xl" style={{ background: "radial-gradient(circle, hsl(214,80%,65%), transparent 70%)" }} />
+          <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-10 blur-3xl" style={{ background: "radial-gradient(circle, hsl(0,65%,55%), transparent 70%)" }} />
 
-          <div className="container mx-auto px-4 md:px-6 relative z-10">
-            <div className="max-w-4xl mx-auto text-center">
-              <FadeIn>
-                <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-white tracking-tight mb-6 drop-shadow-sm">
-                  Q9 Multi Specialty Hospital
-                </h1>
-              </FadeIn>
-              <FadeIn delay={0.1}>
-                <p className="text-xl md:text-3xl font-medium text-white/90 mb-6 font-serif italic">
+          {/* Emergency badge - top right corner */}
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.8, duration: 0.5 }}
+            className="absolute top-24 right-4 md:right-8 z-20 hidden lg:flex flex-col items-center gap-1 bg-accent text-white rounded-2xl px-4 py-3 shadow-2xl"
+          >
+            <span className="text-xs font-bold tracking-widest uppercase opacity-80">Emergency</span>
+            <span className="text-lg font-extrabold leading-none">24/7</span>
+            <span className="text-xs opacity-80">Always Open</span>
+          </motion.div>
+
+          <div className="container mx-auto px-4 md:px-6 flex-1 flex items-center pt-28 pb-12 lg:pt-32 lg:pb-20 relative z-10">
+            <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
+
+              {/* Left: Text content */}
+              <div>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5 }}
+                  className="inline-flex items-center gap-2 bg-white/10 border border-white/20 text-white/90 text-sm font-medium px-4 py-2 rounded-full mb-6 backdrop-blur-sm"
+                >
+                  <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />
+                  Now Accepting Patients · Anakapalli District, AP
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.1 }}
+                  className="flex items-center gap-3 mb-4"
+                >
+                  <img src={logoImg} alt="Q9 Logo" className="h-14 w-auto object-contain drop-shadow-xl" />
+                </motion.div>
+
+                <motion.h1
+                  initial={{ opacity: 0, y: 30 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, delay: 0.15 }}
+                  className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-white leading-tight tracking-tight mb-4"
+                >
+                  Q9 Multi<br />
+                  <span className="text-blue-200">Specialty Hospital</span>
+                </motion.h1>
+
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.25 }}
+                  className="text-xl md:text-2xl font-medium text-white/80 italic font-serif mb-5"
+                >
                   "Your Health, Our Priority"
-                </p>
-              </FadeIn>
-              <FadeIn delay={0.2}>
-                <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-                  Comprehensive healthcare across 15+ specialties, serving
-                  Anakapalli and surrounding regions with world-class facilities
-                  and compassionate care.
-                </p>
-              </FadeIn>
+                </motion.p>
 
-              <FadeIn
-                delay={0.3}
-                className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+                <motion.p
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.35 }}
+                  className="text-base md:text-lg text-white/70 leading-relaxed mb-8 max-w-lg"
+                >
+                  World-class multi-specialty healthcare with 20+ expert doctors, advanced ICU, OT, and diagnostic facilities — all under one roof in Lankelapalem, Anakapalli.
+                </motion.p>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, delay: 0.45 }}
+                  className="flex flex-col sm:flex-row gap-4 mb-10"
+                >
+                  <a
+                    href="tel:7672021224"
+                    className="flex items-center justify-center gap-3 bg-white text-primary font-bold text-lg px-8 py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300"
+                    data-testid="button-hero-call"
+                  >
+                    <Phone className="w-5 h-5" />
+                    Call Now
+                  </a>
+                  <a
+                    href="https://wa.me/917702021224"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="flex items-center justify-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-lg px-8 py-4 rounded-2xl shadow-xl hover:shadow-2xl hover:-translate-y-0.5 transition-all duration-300"
+                    data-testid="button-hero-whatsapp"
+                  >
+                    <FaWhatsapp className="w-6 h-6" />
+                    Book on WhatsApp
+                  </a>
+                </motion.div>
+
+                {/* Trust pills */}
+                <motion.div
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  transition={{ delay: 0.6 }}
+                  className="flex flex-wrap gap-2"
+                >
+                  {["ICU Available", "24/7 Ambulance", "Operation Theatre", "Laboratory", "Lift Available"].map((tag) => (
+                    <span key={tag} className="bg-white/10 border border-white/20 text-white/80 text-xs font-medium px-3 py-1.5 rounded-full backdrop-blur-sm">
+                      {tag}
+                    </span>
+                  ))}
+                </motion.div>
+              </div>
+
+              {/* Right: Hospital image + stat cards */}
+              <motion.div
+                initial={{ opacity: 0, scale: 0.95, x: 40 }}
+                animate={{ opacity: 1, scale: 1, x: 0 }}
+                transition={{ duration: 0.7, delay: 0.2 }}
+                className="relative hidden lg:block"
               >
-                <a
-                  href="tel:7672021224"
-                  className="w-full sm:w-auto bg-white text-primary hover:bg-gray-50 px-8 py-4 rounded-full text-lg font-bold transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
-                  data-testid="button-hero-call"
-                >
-                  <Phone className="w-5 h-5" />
-                  Call Now
-                </a>
-                <a
-                  href="https://wa.me/917702021224"
-                  target="_blank"
-                  rel="norenoopener noreferrer"
-                  className="w-full sm:w-auto bg-[#25D366] hover:bg-[#20bd5a] text-white px-8 py-4 rounded-full text-lg font-bold transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
-                  data-testid="button-hero-whatsapp"
-                >
-                  <FaWhatsapp className="w-6 h-6" />
-                  Book on WhatsApp
-                </a>
-              </FadeIn>
-
-              <FadeIn delay={0.4}>
-                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-white/80 text-sm md:text-base font-medium">
-                  <span className="flex items-center gap-1.5">
-                    <UserCheck className="w-4 h-4" /> 20+ Doctors
-                  </span>
-                  <span className="hidden sm:inline opacity-30">•</span>
-                  <span className="flex items-center gap-1.5">
-                    <Stethoscope className="w-4 h-4" /> 15+ Specialties
-                  </span>
-                  <span className="hidden sm:inline opacity-30">•</span>
-                  <span className="flex items-center gap-1.5">
-                    <Activity className="w-4 h-4" /> ICU & OT Available
-                  </span>
-                  <span className="hidden sm:inline opacity-30">•</span>
-                  <span className="flex items-center gap-1.5">
-                    <Ambulance className="w-4 h-4" /> 24/7 Ambulance
-                  </span>
+                <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-white/10">
+                  <img
+                    src={hospitalBuildingImg}
+                    alt="Q9 Multi Specialty Hospital"
+                    className="w-full object-cover"
+                    style={{ maxHeight: "480px", objectPosition: "center top" }}
+                    data-testid="img-hero-building"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+                  <div className="absolute bottom-4 left-4 right-4">
+                    <div className="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl px-4 py-3 text-white text-sm font-medium flex items-center gap-2">
+                      <MapPin className="w-4 h-4 text-blue-300 shrink-0" />
+                      Sriram Nagar, Opp. GVMC Park, Lankelapalem, Anakapalli
+                    </div>
+                  </div>
                 </div>
-              </FadeIn>
+
+                {/* Floating stat badges */}
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.6 }}
+                  className="absolute -left-6 top-8 bg-white rounded-2xl shadow-2xl px-5 py-4 flex items-center gap-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-primary/10 flex items-center justify-center text-primary">
+                    <UserCheck className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-extrabold text-foreground leading-none">20+</p>
+                    <p className="text-xs text-muted-foreground font-medium">Expert Doctors</p>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.75 }}
+                  className="absolute -right-6 top-1/3 bg-white rounded-2xl shadow-2xl px-5 py-4 flex items-center gap-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-accent/10 flex items-center justify-center text-accent">
+                    <Stethoscope className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-extrabold text-foreground leading-none">15+</p>
+                    <p className="text-xs text-muted-foreground font-medium">Specialties</p>
+                  </div>
+                </motion.div>
+
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: 0.9 }}
+                  className="absolute -left-6 bottom-20 bg-white rounded-2xl shadow-2xl px-5 py-4 flex items-center gap-3"
+                >
+                  <div className="w-10 h-10 rounded-xl bg-green-50 flex items-center justify-center text-green-600">
+                    <Activity className="w-5 h-5" />
+                  </div>
+                  <div>
+                    <p className="text-2xl font-extrabold text-foreground leading-none">ICU</p>
+                    <p className="text-xs text-muted-foreground font-medium">Always Ready</p>
+                  </div>
+                </motion.div>
+              </motion.div>
             </div>
           </div>
 
+          {/* Animated counter strip */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.7 }}
+            className="relative z-10 border-t border-white/10 bg-white/5 backdrop-blur-sm"
+          >
+            <div className="container mx-auto px-4 md:px-6 py-6">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 divide-x divide-white/10">
+                <StatCard value={20} label="Expert Doctors" icon={UserCheck} />
+                <StatCard value={15} label="Specialties" icon={Stethoscope} />
+                <StatCard value={24} suffix="/7" label="Ambulance" icon={Ambulance} />
+                <StatCard value={11} label="Facilities" icon={Building2} />
+              </div>
+            </div>
+          </motion.div>
+
           {/* Bottom curved divider */}
-          <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none">
-            <svg
-              className="relative block w-full h-[60px] md:h-[100px]"
-              data-name="Layer 1"
-              xmlns="http://www.w3.org/2000/svg"
-              viewBox="0 0 1200 120"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,123.8,188.4,107.5C236.4,93.9,279.79,73.5,321.39,56.44Z"
-                fill="#ffffff"
-              ></path>
+          <div className="relative z-10 w-full overflow-hidden leading-none">
+            <svg className="block w-full h-[50px] md:h-[80px]" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
+              <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,123.8,188.4,107.5C236.4,93.9,279.79,73.5,321.39,56.44Z" fill="#ffffff" />
             </svg>
           </div>
         </section>
+
+        {/* Specialties marquee strip */}
+        <div className="bg-white border-b border-gray-100 overflow-hidden py-4">
+          <div className="flex animate-[marquee_30s_linear_infinite] whitespace-nowrap gap-8">
+            {[...specialties, ...specialties].map((s, i) => (
+              <span key={i} className="inline-flex items-center gap-2 text-sm font-semibold text-muted-foreground shrink-0 px-4">
+                <s.icon className="w-4 h-4 text-primary" />
+                {s.name}
+                <span className="text-gray-200 ml-4">|</span>
+              </span>
+            ))}
+          </div>
+        </div>
 
         {/* About Section */}
         <section id="about" className="py-20 md:py-32 bg-white relative">
@@ -592,9 +772,13 @@ function AppContent() {
                             />
                           </div>
                           <div className="p-3 text-center">
-                            <h4 className="font-semibold text-sm text-foreground">{fac.name}</h4>
+                            <h4 className="font-semibold text-sm text-foreground">
+                              {fac.name}
+                            </h4>
                             {photo.label !== fac.name && (
-                              <p className="text-xs text-muted-foreground mt-0.5">{photo.label}</p>
+                              <p className="text-xs text-muted-foreground mt-0.5">
+                                {photo.label}
+                              </p>
                             )}
                           </div>
                         </div>
@@ -730,7 +914,12 @@ function AppContent() {
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div className="lg:col-span-2">
               <div className="flex items-center gap-3 mb-4">
-                <img src={logoImg} alt="Q9 Hospital Logo" className="h-14 w-auto object-contain brightness-0 invert" data-testid="img-footer-logo" />
+                <img
+                  src={logoImg}
+                  alt="Q9 Hospital Logo"
+                  className="h-14 w-auto object-contain brightness-0 invert"
+                  data-testid="img-footer-logo"
+                />
                 <span className="text-sm font-semibold leading-tight text-white/90 border-l-2 border-white/20 pl-2">
                   Multi Specialty
                   <br />
