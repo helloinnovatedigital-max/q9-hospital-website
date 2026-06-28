@@ -27,9 +27,13 @@ import {
   PhoneCall,
   MapPin,
   Clock,
-  ArrowUpRight
+  ArrowUpRight,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
+import logoImg from "@assets/WhatsApp_Image_2026-06-28_at_9.41.51_AM_1782627205461.jpeg";
+import hospitalBuildingImg from "@assets/Gemini_Generated_Image_ayu0nqayu0nqayu0_1782627205462.png";
+import doctorsBannerImg from "@assets/WhatsApp_Image_2026-06-11_at_10.07.41_PM_(1)_1782627205462.jpeg";
+import ambulanceImg from "@assets/WhatsApp_Image_2026-06-12_at_10.10.10_AM_1782627205462.jpeg";
 
 const queryClient = new QueryClient();
 
@@ -42,26 +46,82 @@ const navLinks = [
 ];
 
 const doctors = [
-  { name: "Dr. B. Sonam Varma", specialty: "MD Gen & Endocrinologist", timing: "9 AM–12 PM" },
-  { name: "Dr. B. Pradeep Kalyan", specialty: "General Surgeon & Diabetic Foot Care", timing: "12 PM–1 PM" },
-  { name: "Dr. L. Sri Chandan", specialty: "General & ENT", timing: "5 PM–8:30 PM" },
-  { name: "Dr. Rohith", specialty: "M.S Orthopedic Surgeon", timing: "4 PM–7 PM" },
-  { name: "Dr. D. Vasu Babu", specialty: "Interventional Cardiologist", timing: "5 PM–6 PM" },
-  { name: "Dr. L. Pavan Kumar", specialty: "M.S Orthopedic Surgeon", timing: "3 PM–4 PM" },
-  { name: "Dr. Saranya Guru", specialty: "Gynecologist Obstetrics", timing: "6 PM–7 PM" },
-  { name: "Dr. R.L. Praveen", specialty: "Gastroenterologist", timing: "2 PM–3 PM & 5 PM–6:30 PM" },
-  { name: "Dr. T. Suresh Naik", specialty: "Dermatologist (Skin)", timing: "9:30 AM–10:30 AM" },
-  { name: "Dr. Leela", specialty: "Gynecologist Obstetrics", timing: "10 AM–12 PM" },
+  {
+    name: "Dr. B. Sonam Varma",
+    specialty: "MD Gen & Endocrinologist",
+    timing: "9 AM–12 PM",
+  },
+  {
+    name: "Dr. B. Pradeep Kalyan",
+    specialty: "General Surgeon & Diabetic Foot Care",
+    timing: "12 PM–1 PM",
+  },
+  {
+    name: "Dr. L. Sri Chandan",
+    specialty: "General & ENT",
+    timing: "5 PM–8:30 PM",
+  },
+  {
+    name: "Dr. Rohith",
+    specialty: "M.S Orthopedic Surgeon",
+    timing: "4 PM–7 PM",
+  },
+  {
+    name: "Dr. D. Vasu Babu",
+    specialty: "Interventional Cardiologist",
+    timing: "5 PM–6 PM",
+  },
+  {
+    name: "Dr. L. Pavan Kumar",
+    specialty: "M.S Orthopedic Surgeon",
+    timing: "3 PM–4 PM",
+  },
+  {
+    name: "Dr. Saranya Guru",
+    specialty: "Gynecologist Obstetrics",
+    timing: "6 PM–7 PM",
+  },
+  {
+    name: "Dr. R.L. Praveen",
+    specialty: "Gastroenterologist",
+    timing: "2 PM–3 PM & 5 PM–6:30 PM",
+  },
+  {
+    name: "Dr. T. Suresh Naik",
+    specialty: "Dermatologist (Skin)",
+    timing: "9:30 AM–10:30 AM",
+  },
+  {
+    name: "Dr. Leela",
+    specialty: "Gynecologist Obstetrics",
+    timing: "10 AM–12 PM",
+  },
   { name: "Dr. L. Avinash", specialty: "Pediatrician", timing: "4 PM–6 PM" },
   { name: "Dr. Manasa", specialty: "Neurologist", timing: "By Appointment" },
-  { name: "Dr. K. Sandeep Reddy", specialty: "Urologist & Andrologist", timing: "By Appointment" },
-  { name: "Dr. Ch. Anusha", specialty: "General Physician", timing: "9 AM–3 PM" },
-  { name: "Dr. V. Kanaka Apparao", specialty: "MD Pulmonary Medicine", timing: "5 PM–9 PM" },
+  {
+    name: "Dr. K. Sandeep Reddy",
+    specialty: "Urologist & Andrologist",
+    timing: "By Appointment",
+  },
+  {
+    name: "Dr. Ch. Anusha",
+    specialty: "General Physician",
+    timing: "9 AM–3 PM",
+  },
+  {
+    name: "Dr. V. Kanaka Apparao",
+    specialty: "MD Pulmonary Medicine",
+    timing: "5 PM–9 PM",
+  },
   { name: "Dr. A. Sudhir", specialty: "Dental (MDS)", timing: "6 PM–8 PM" },
   { name: "Dr. M. Balaji", specialty: "Psychologist", timing: "5 PM–8 PM" },
   { name: "Dr. Hindu Priya", specialty: "Physiotherapy", timing: "1 PM–2 PM" },
   { name: "Dr. Y. Suresh", specialty: "Physiotherapy", timing: "4 PM–10 PM" },
-  { name: "Dr. L.S. Naidu", specialty: "Managing Director", timing: "Full Time" },
+  {
+    name: "Dr. L.S. Naidu",
+    specialty: "Managing Director",
+    timing: "Full Time",
+  },
 ];
 
 const specialties = [
@@ -94,7 +154,15 @@ const facilities = [
   { name: "Home Services", icon: Building2 },
 ];
 
-function FadeIn({ children, delay = 0, className = "" }: { children: React.ReactNode, delay?: number, className?: string }) {
+function FadeIn({
+  children,
+  delay = 0,
+  className = "",
+}: {
+  children: React.ReactNode;
+  delay?: number;
+  className?: string;
+}) {
   return (
     <motion.div
       initial={{ opacity: 0, y: 40 }}
@@ -143,14 +211,22 @@ function AppContent() {
       {/* Sticky Nav */}
       <header
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          isScrolled ? "bg-white shadow-md py-3" : "bg-white/95 backdrop-blur-sm py-5"
+          isScrolled
+            ? "bg-white shadow-md py-3"
+            : "bg-white/95 backdrop-blur-sm py-5"
         }`}
       >
         <div className="container mx-auto px-4 md:px-6 flex items-center justify-between">
-          <a href="#home" onClick={(e) => scrollTo(e, "#home")} className="flex items-center gap-2 z-50">
-            <span className="text-3xl font-extrabold text-primary tracking-tight">Q9</span>
+          <a
+            href="#home"
+            onClick={(e) => scrollTo(e, "#home")}
+            className="flex items-center gap-2 z-50"
+          >
+            <img src={logoImg} alt="Q9 Hospital Logo" className="h-12 w-auto object-contain" data-testid="img-nav-logo" />
             <span className="text-sm font-semibold leading-tight text-foreground hidden sm:block border-l-2 border-primary/20 pl-2">
-              Multi Specialty<br />Hospital
+              Multi Specialty
+              <br />
+              Hospital
             </span>
           </a>
 
@@ -226,9 +302,16 @@ function AppContent() {
           className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden flex items-center min-h-[90vh] bg-primary"
         >
           {/* Subtle background pattern */}
-          <div className="absolute inset-0 opacity-10" style={{ backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)', backgroundSize: '40px 40px' }}></div>
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
+              backgroundSize: "40px 40px",
+            }}
+          ></div>
           <div className="absolute inset-0 bg-gradient-to-br from-primary via-primary to-blue-900 opacity-90"></div>
-          
+
           <div className="container mx-auto px-4 md:px-6 relative z-10">
             <div className="max-w-4xl mx-auto text-center">
               <FadeIn>
@@ -243,11 +326,16 @@ function AppContent() {
               </FadeIn>
               <FadeIn delay={0.2}>
                 <p className="text-lg md:text-xl text-white/80 mb-10 max-w-2xl mx-auto leading-relaxed">
-                  Comprehensive healthcare across 15+ specialties, serving Anakapalli and surrounding regions with world-class facilities and compassionate care.
+                  Comprehensive healthcare across 15+ specialties, serving
+                  Anakapalli and surrounding regions with world-class facilities
+                  and compassionate care.
                 </p>
               </FadeIn>
-              
-              <FadeIn delay={0.3} className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12">
+
+              <FadeIn
+                delay={0.3}
+                className="flex flex-col sm:flex-row items-center justify-center gap-4 mb-12"
+              >
                 <a
                   href="tel:7672021224"
                   className="w-full sm:w-auto bg-white text-primary hover:bg-gray-50 px-8 py-4 rounded-full text-lg font-bold transition-all shadow-lg hover:shadow-xl flex items-center justify-center gap-3"
@@ -270,22 +358,39 @@ function AppContent() {
 
               <FadeIn delay={0.4}>
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3 text-white/80 text-sm md:text-base font-medium">
-                  <span className="flex items-center gap-1.5"><UserCheck className="w-4 h-4" /> 20+ Doctors</span>
+                  <span className="flex items-center gap-1.5">
+                    <UserCheck className="w-4 h-4" /> 20+ Doctors
+                  </span>
                   <span className="hidden sm:inline opacity-30">•</span>
-                  <span className="flex items-center gap-1.5"><Stethoscope className="w-4 h-4" /> 15+ Specialties</span>
+                  <span className="flex items-center gap-1.5">
+                    <Stethoscope className="w-4 h-4" /> 15+ Specialties
+                  </span>
                   <span className="hidden sm:inline opacity-30">•</span>
-                  <span className="flex items-center gap-1.5"><Activity className="w-4 h-4" /> ICU & OT Available</span>
+                  <span className="flex items-center gap-1.5">
+                    <Activity className="w-4 h-4" /> ICU & OT Available
+                  </span>
                   <span className="hidden sm:inline opacity-30">•</span>
-                  <span className="flex items-center gap-1.5"><Ambulance className="w-4 h-4" /> 24/7 Ambulance</span>
+                  <span className="flex items-center gap-1.5">
+                    <Ambulance className="w-4 h-4" /> 24/7 Ambulance
+                  </span>
                 </div>
               </FadeIn>
             </div>
           </div>
-          
+
           {/* Bottom curved divider */}
           <div className="absolute bottom-0 left-0 right-0 w-full overflow-hidden leading-none">
-            <svg className="relative block w-full h-[60px] md:h-[100px]" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" preserveAspectRatio="none">
-                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,123.8,188.4,107.5C236.4,93.9,279.79,73.5,321.39,56.44Z" fill="#ffffff"></path>
+            <svg
+              className="relative block w-full h-[60px] md:h-[100px]"
+              data-name="Layer 1"
+              xmlns="http://www.w3.org/2000/svg"
+              viewBox="0 0 1200 120"
+              preserveAspectRatio="none"
+            >
+              <path
+                d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V120H0V95.8C59.71,118.08,130.83,123.8,188.4,107.5C236.4,93.9,279.79,73.5,321.39,56.44Z"
+                fill="#ffffff"
+              ></path>
             </svg>
           </div>
         </section>
@@ -297,12 +402,18 @@ function AppContent() {
               <div>
                 <FadeIn>
                   <h2 className="text-3xl md:text-5xl font-bold text-foreground mb-6">
-                    About <span className="text-primary">Q9</span> Multi Specialty Hospital
+                    About <span className="text-primary">Q9</span> Multi
+                    Specialty Hospital
                   </h2>
                 </FadeIn>
                 <FadeIn delay={0.1}>
                   <p className="text-lg text-muted-foreground mb-6 leading-relaxed">
-                    Q9 Multi Specialty Hospital is a premier multi-specialty healthcare facility located in Sriram Nagar, Anakapalli District, Andhra Pradesh. We are committed to delivering exceptional medical care with a focus on patient well-being, utilizing state-of-the-art infrastructure and a team of highly experienced specialists.
+                    Q9 Multi Specialty Hospital is a premier multi-specialty
+                    healthcare facility located in Sriram Nagar, Anakapalli
+                    District, Andhra Pradesh. We are committed to delivering
+                    exceptional medical care with a focus on patient well-being,
+                    utilizing state-of-the-art infrastructure and a team of
+                    highly experienced specialists.
                   </p>
                 </FadeIn>
                 <FadeIn delay={0.2}>
@@ -311,7 +422,9 @@ function AppContent() {
                       <Heart className="w-5 h-5 text-accent" /> Our Mission
                     </h3>
                     <p className="text-muted-foreground italic">
-                      "Our mission is to provide world-class healthcare accessible to every patient, combining advanced technology with compassionate care."
+                      "Our mission is to provide world-class healthcare
+                      accessible to every patient, combining advanced technology
+                      with compassionate care."
                     </p>
                   </div>
                 </FadeIn>
@@ -320,9 +433,12 @@ function AppContent() {
                     {[
                       { title: "Expert Doctors", icon: UserCheck },
                       { title: "Modern Facilities", icon: Building },
-                      { title: "Patient-Centered Care", icon: Heart }
+                      { title: "Patient-Centered Care", icon: Heart },
                     ].map((item, i) => (
-                      <div key={i} className="flex flex-col items-center text-center p-4 bg-gray-50 rounded-2xl border border-gray-100">
+                      <div
+                        key={i}
+                        className="flex flex-col items-center text-center p-4 bg-gray-50 rounded-2xl border border-gray-100"
+                      >
                         <div className="w-12 h-12 bg-white rounded-full flex items-center justify-center shadow-sm text-primary mb-3">
                           <item.icon className="w-6 h-6" />
                         </div>
@@ -333,31 +449,49 @@ function AppContent() {
                 </FadeIn>
               </div>
               <FadeIn delay={0.2} className="relative">
-                <div className="aspect-square md:aspect-[4/3] rounded-3xl bg-gradient-to-br from-blue-100 to-blue-50 border border-blue-100 shadow-xl overflow-hidden flex items-center justify-center relative">
-                  <div className="absolute inset-0 bg-[url('https://www.transparenttextures.com/patterns/cubes.png')] opacity-10"></div>
-                  <div className="text-primary/20 flex flex-col items-center">
-                    <Cross className="w-32 h-32 mb-4" />
-                    <span className="font-bold text-2xl tracking-widest uppercase">Q9 HOSPITAL</span>
-                  </div>
-                  
-                  {/* Decorative elements */}
-                  <div className="absolute -bottom-6 -left-6 w-32 h-32 bg-accent/10 rounded-full blur-2xl"></div>
-                  <div className="absolute -top-6 -right-6 w-40 h-40 bg-primary/10 rounded-full blur-2xl"></div>
+                <div className="rounded-3xl shadow-xl overflow-hidden border border-blue-100">
+                  <img
+                    src={hospitalBuildingImg}
+                    alt="Q9 Multi Specialty Hospital Building"
+                    className="w-full h-full object-cover"
+                    data-testid="img-about-hospital"
+                  />
                 </div>
+                <div className="absolute -bottom-4 -left-4 w-24 h-24 bg-accent/10 rounded-full blur-2xl pointer-events-none"></div>
+                <div className="absolute -top-4 -right-4 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
               </FadeIn>
             </div>
           </div>
         </section>
 
         {/* Doctors Section */}
-        <section id="doctors" className="py-20 md:py-32 bg-gray-50 border-t border-gray-100">
+        <section
+          id="doctors"
+          className="py-20 md:py-32 bg-gray-50 border-t border-gray-100"
+        >
           <div className="container mx-auto px-4 md:px-6">
-            <FadeIn className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-primary font-semibold tracking-wider uppercase text-sm mb-2 block">Medical Experts</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground">Our Specialist Doctors</h2>
+            <FadeIn className="text-center max-w-2xl mx-auto mb-12">
+              <span className="text-primary font-semibold tracking-wider uppercase text-sm mb-2 block">
+                Medical Experts
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground">
+                Our Specialist Doctors
+              </h2>
               <p className="mt-4 text-muted-foreground text-lg">
-                Meet our dedicated team of experienced medical professionals committed to your health.
+                Meet our dedicated team of experienced medical professionals
+                committed to your health.
               </p>
+            </FadeIn>
+
+            <FadeIn className="mb-12">
+              <div className="rounded-2xl overflow-hidden shadow-lg border border-gray-100">
+                <img
+                  src={doctorsBannerImg}
+                  alt="Q9 Hospital Specialist Doctors Team"
+                  className="w-full object-cover"
+                  data-testid="img-doctors-banner"
+                />
+              </div>
             </FadeIn>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
@@ -368,8 +502,12 @@ function AppContent() {
                       {getInitials(doctor.name)}
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">{doctor.name}</h3>
-                      <p className="text-sm font-medium text-accent mb-3">{doctor.specialty}</p>
+                      <h3 className="text-lg font-bold text-foreground mb-1 group-hover:text-primary transition-colors">
+                        {doctor.name}
+                      </h3>
+                      <p className="text-sm font-medium text-accent mb-3">
+                        {doctor.specialty}
+                      </p>
                       <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-gray-50 text-xs font-medium text-muted-foreground border border-gray-100">
                         <Clock className="w-3.5 h-3.5" />
                         {doctor.timing}
@@ -386,8 +524,12 @@ function AppContent() {
         <section id="services" className="py-20 md:py-32 bg-white">
           <div className="container mx-auto px-4 md:px-6">
             <FadeIn className="text-center max-w-2xl mx-auto mb-16">
-              <span className="text-primary font-semibold tracking-wider uppercase text-sm mb-2 block">Comprehensive Care</span>
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground">Our Specialties & Services</h2>
+              <span className="text-primary font-semibold tracking-wider uppercase text-sm mb-2 block">
+                Comprehensive Care
+              </span>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground">
+                Our Specialties & Services
+              </h2>
             </FadeIn>
 
             <div className="mb-20">
@@ -403,7 +545,9 @@ function AppContent() {
                       <div className="w-10 h-10 rounded-lg bg-white flex items-center justify-center shadow-sm text-primary group-hover:bg-primary group-hover:text-white transition-colors">
                         <spec.icon className="w-5 h-5" />
                       </div>
-                      <span className="font-semibold text-sm md:text-base text-foreground">{spec.name}</span>
+                      <span className="font-semibold text-sm md:text-base text-foreground">
+                        {spec.name}
+                      </span>
                     </div>
                   </FadeIn>
                 ))}
@@ -419,12 +563,31 @@ function AppContent() {
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
                 {facilities.map((fac, index) => (
                   <FadeIn key={index} delay={index * 0.05}>
-                    <div className="bg-white border border-gray-100 p-5 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow group">
-                      <div className="mx-auto w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary mb-3 group-hover:scale-110 transition-transform">
-                        <fac.icon className="w-6 h-6" />
+                    {fac.name === "Ambulance" ? (
+                      <div className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+                        <div className="h-32 overflow-hidden">
+                          <img
+                            src={ambulanceImg}
+                            alt="Q9 Hospital Ambulance"
+                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            data-testid="img-facility-ambulance"
+                          />
+                        </div>
+                        <div className="p-3 text-center">
+                          <h4 className="font-semibold text-sm text-foreground">Ambulance</h4>
+                          <p className="text-xs text-muted-foreground mt-0.5">24/7 Service</p>
+                        </div>
                       </div>
-                      <h4 className="font-semibold text-sm text-foreground">{fac.name}</h4>
-                    </div>
+                    ) : (
+                      <div className="bg-white border border-gray-100 p-5 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow group">
+                        <div className="mx-auto w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary mb-3 group-hover:scale-110 transition-transform">
+                          <fac.icon className="w-6 h-6" />
+                        </div>
+                        <h4 className="font-semibold text-sm text-foreground">
+                          {fac.name}
+                        </h4>
+                      </div>
+                    )}
                   </FadeIn>
                 ))}
               </div>
@@ -433,12 +596,18 @@ function AppContent() {
         </section>
 
         {/* Contact Section */}
-        <section id="contact" className="py-20 md:py-32 bg-gray-50 border-t border-gray-100">
+        <section
+          id="contact"
+          className="py-20 md:py-32 bg-gray-50 border-t border-gray-100"
+        >
           <div className="container mx-auto px-4 md:px-6">
             <FadeIn className="text-center max-w-2xl mx-auto mb-16">
-              <h2 className="text-3xl md:text-5xl font-bold text-foreground">Contact Us</h2>
+              <h2 className="text-3xl md:text-5xl font-bold text-foreground">
+                Contact Us
+              </h2>
               <p className="mt-4 text-muted-foreground text-lg">
-                We're here for you 24/7. Reach out to us for emergencies, appointments, or inquiries.
+                We're here for you 24/7. Reach out to us for emergencies,
+                appointments, or inquiries.
               </p>
             </FadeIn>
 
@@ -450,11 +619,16 @@ function AppContent() {
                       <MapPin className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-lg mb-2">Hospital Location</h4>
+                      <h4 className="font-bold text-lg mb-2">
+                        Hospital Location
+                      </h4>
                       <p className="text-muted-foreground leading-relaxed">
-                        Q9 Multi Specialty Hospital,<br />
-                        Sriram Nagar, Opp. GVMC Park,<br />
-                        Lankelapalem, Anakapalli District,<br />
+                        Q9 Multi Specialty Hospital,
+                        <br />
+                        Sriram Nagar, Opp. GVMC Park,
+                        <br />
+                        Lankelapalem, Anakapalli District,
+                        <br />
                         Andhra Pradesh, India
                       </p>
                     </div>
@@ -467,13 +641,21 @@ function AppContent() {
                       <PhoneCall className="w-6 h-6" />
                     </div>
                     <div>
-                      <h4 className="font-bold text-lg mb-2">Contact Numbers</h4>
+                      <h4 className="font-bold text-lg mb-2">
+                        Contact Numbers
+                      </h4>
                       <div className="flex flex-col gap-2">
-                        <a href="tel:7672021224" className="text-xl font-bold text-primary hover:text-accent transition-colors flex items-center gap-2 group">
+                        <a
+                          href="tel:7672021224"
+                          className="text-xl font-bold text-primary hover:text-accent transition-colors flex items-center gap-2 group"
+                        >
                           76720 21224
                           <ArrowUpRight className="w-4 h-4 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                         </a>
-                        <a href="tel:7702021224" className="text-xl font-bold text-primary hover:text-accent transition-colors flex items-center gap-2 group">
+                        <a
+                          href="tel:7702021224"
+                          className="text-xl font-bold text-primary hover:text-accent transition-colors flex items-center gap-2 group"
+                        >
                           77020 21224
                           <ArrowUpRight className="w-4 h-4 opacity-0 -ml-2 group-hover:opacity-100 group-hover:ml-0 transition-all" />
                         </a>
@@ -489,8 +671,13 @@ function AppContent() {
                     </div>
                     <div>
                       <h4 className="font-bold text-lg mb-2">Working Hours</h4>
-                      <p className="text-muted-foreground">Emergency & Ambulance: <strong className="text-foreground">24/7</strong></p>
-                      <p className="text-muted-foreground mt-1">OPD: As per doctor timings</p>
+                      <p className="text-muted-foreground">
+                        Emergency & Ambulance:{" "}
+                        <strong className="text-foreground">24/7</strong>
+                      </p>
+                      <p className="text-muted-foreground mt-1">
+                        OPD: As per doctor timings
+                      </p>
                     </div>
                   </div>
                 </FadeIn>
@@ -498,13 +685,13 @@ function AppContent() {
 
               <div className="lg:col-span-3 h-full min-h-[400px]">
                 <FadeIn delay={0.3} className="h-full">
-                  <iframe 
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30464.54!2d83.0!3d17.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a395b0b5e4f5b5d%3A0x1!2sLankelapalem%2C+Andhra+Pradesh!5e0!3m2!1sen!2sin!4v1" 
-                    width="100%" 
-                    height="100%" 
-                    style={{ border: 0, minHeight: '400px' }} 
-                    allowFullScreen={true} 
-                    loading="lazy" 
+                  <iframe
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d30464.54!2d83.0!3d17.7!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a395b0b5e4f5b5d%3A0x1!2sLankelapalem%2C+Andhra+Pradesh!5e0!3m2!1sen!2sin!4v1"
+                    width="100%"
+                    height="100%"
+                    style={{ border: 0, minHeight: "400px" }}
+                    allowFullScreen={true}
+                    loading="lazy"
                     referrerPolicy="no-referrer-when-downgrade"
                     className="rounded-2xl bg-gray-100"
                     title="Q9 Hospital Location Map"
@@ -521,26 +708,33 @@ function AppContent() {
         <div className="container mx-auto px-4 md:px-6">
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
             <div className="lg:col-span-2">
-              <div className="flex items-center gap-2 mb-4">
-                <span className="text-4xl font-extrabold text-white tracking-tight">Q9</span>
+              <div className="flex items-center gap-3 mb-4">
+                <img src={logoImg} alt="Q9 Hospital Logo" className="h-14 w-auto object-contain brightness-0 invert" data-testid="img-footer-logo" />
                 <span className="text-sm font-semibold leading-tight text-white/90 border-l-2 border-white/20 pl-2">
-                  Multi Specialty<br />Hospital
+                  Multi Specialty
+                  <br />
+                  Hospital
                 </span>
               </div>
               <p className="text-white/60 mb-6 max-w-sm italic font-serif">
                 "Your Health, Our Priority"
               </p>
               <p className="text-white/70 max-w-md leading-relaxed text-sm">
-                Providing comprehensive healthcare with advanced facilities and compassionate experts in Anakapalli District.
+                Providing comprehensive healthcare with advanced facilities and
+                compassionate experts in Anakapalli District.
               </p>
             </div>
-            
+
             <div>
               <h4 className="text-lg font-bold mb-4">Quick Links</h4>
               <ul className="space-y-3 text-sm text-white/70">
-                {navLinks.map(link => (
+                {navLinks.map((link) => (
                   <li key={link.name}>
-                    <a href={link.href} onClick={(e) => scrollTo(e, link.href)} className="hover:text-white transition-colors">
+                    <a
+                      href={link.href}
+                      onClick={(e) => scrollTo(e, link.href)}
+                      className="hover:text-white transition-colors"
+                    >
                       {link.name}
                     </a>
                   </li>
@@ -553,21 +747,37 @@ function AppContent() {
               <ul className="space-y-4 text-sm text-white/70">
                 <li className="flex items-start gap-3">
                   <MapPin className="w-5 h-5 shrink-0 text-white/50" />
-                  <span>Sriram Nagar, Opp. GVMC Park, Lankelapalem, Anakapalli Dist, AP</span>
+                  <span>
+                    Sriram Nagar, Opp. GVMC Park, Lankelapalem, Anakapalli Dist,
+                    AP
+                  </span>
                 </li>
                 <li className="flex items-center gap-3">
                   <PhoneCall className="w-5 h-5 shrink-0 text-white/50" />
                   <div className="flex flex-col gap-1">
-                    <a href="tel:7672021224" className="hover:text-white transition-colors">76720 21224</a>
-                    <a href="tel:7702021224" className="hover:text-white transition-colors">77020 21224</a>
+                    <a
+                      href="tel:7672021224"
+                      className="hover:text-white transition-colors"
+                    >
+                      76720 21224
+                    </a>
+                    <a
+                      href="tel:7702021224"
+                      className="hover:text-white transition-colors"
+                    >
+                      77020 21224
+                    </a>
                   </div>
                 </li>
               </ul>
             </div>
           </div>
-          
+
           <div className="pt-8 border-t border-white/10 text-center text-white/50 text-sm flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>© {new Date().getFullYear()} Q9 Multi Specialty Hospital. All rights reserved.</p>
+            <p>
+              © {new Date().getFullYear()} Q9 Multi Specialty Hospital. All
+              rights reserved.
+            </p>
             <p>Designed with care for patient care.</p>
           </div>
         </div>
