@@ -34,6 +34,12 @@ import logoImg from "@assets/WhatsApp_Image_2026-06-28_at_9.41.51_AM_17826272054
 import hospitalBuildingImg from "@assets/Gemini_Generated_Image_ayu0nqayu0nqayu0_1782627205462.png";
 import doctorsBannerImg from "@assets/WhatsApp_Image_2026-06-11_at_10.07.41_PM_(1)_1782627205462.jpeg";
 import ambulanceImg from "@assets/WhatsApp_Image_2026-06-12_at_10.10.10_AM_1782627205462.jpeg";
+import xrayImg from "@assets/WhatsApp_Image_2026-06-28_at_1.25.50_PM_1782633888645.jpeg";
+import otImg from "@assets/WhatsApp_Image_2026-06-28_at_1.26.05_PM_1782633888645.jpeg";
+import icuImg from "@assets/WhatsApp_Image_2026-06-28_at_1.25.57_PM_1782633888644.jpeg";
+import medicalShopImg from "@assets/WhatsApp_Image_2026-06-28_at_1.25.49_PM_1782633888646.jpeg";
+import liftImg from "@assets/WhatsApp_Image_2026-06-28_at_1.26.04_PM_1782633888645.jpeg";
+import labImg from "@assets/WhatsApp_Image_2026-06-28_at_1.33.36_PM_1782633888643.jpeg";
 
 const queryClient = new QueryClient();
 
@@ -153,6 +159,16 @@ const facilities = [
   { name: "Lift Available", icon: Building },
   { name: "Home Services", icon: Building2 },
 ];
+
+const facilityPhotos: Record<string, { src: string; label: string }> = {
+  "ICU": { src: icuImg, label: "ICU" },
+  "X-Ray": { src: xrayImg, label: "X-Ray" },
+  "Operation Theatre": { src: otImg, label: "Operation Theatre" },
+  "Laboratory": { src: labImg, label: "Laboratory" },
+  "Medical Shop": { src: medicalShopImg, label: "Medical Shop" },
+  "Ambulance": { src: ambulanceImg, label: "24/7 Service" },
+  "Lift Available": { src: liftImg, label: "Lift Available" },
+};
 
 function FadeIn({
   children,
@@ -561,35 +577,40 @@ function AppContent() {
                 </h3>
               </FadeIn>
               <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                {facilities.map((fac, index) => (
-                  <FadeIn key={index} delay={index * 0.05}>
-                    {fac.name === "Ambulance" ? (
-                      <div className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
-                        <div className="h-32 overflow-hidden">
-                          <img
-                            src={ambulanceImg}
-                            alt="Q9 Hospital Ambulance"
-                            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                            data-testid="img-facility-ambulance"
-                          />
+                {facilities.map((fac, index) => {
+                  const photo = facilityPhotos[fac.name];
+                  return (
+                    <FadeIn key={index} delay={index * 0.05}>
+                      {photo ? (
+                        <div className="bg-white border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+                          <div className="h-32 overflow-hidden">
+                            <img
+                              src={photo.src}
+                              alt={`Q9 Hospital ${fac.name}`}
+                              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                              data-testid={`img-facility-${fac.name.toLowerCase().replace(/\s+/g, "-")}`}
+                            />
+                          </div>
+                          <div className="p-3 text-center">
+                            <h4 className="font-semibold text-sm text-foreground">{fac.name}</h4>
+                            {photo.label !== fac.name && (
+                              <p className="text-xs text-muted-foreground mt-0.5">{photo.label}</p>
+                            )}
+                          </div>
                         </div>
-                        <div className="p-3 text-center">
-                          <h4 className="font-semibold text-sm text-foreground">Ambulance</h4>
-                          <p className="text-xs text-muted-foreground mt-0.5">24/7 Service</p>
+                      ) : (
+                        <div className="bg-white border border-gray-100 p-5 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow group">
+                          <div className="mx-auto w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary mb-3 group-hover:scale-110 transition-transform">
+                            <fac.icon className="w-6 h-6" />
+                          </div>
+                          <h4 className="font-semibold text-sm text-foreground">
+                            {fac.name}
+                          </h4>
                         </div>
-                      </div>
-                    ) : (
-                      <div className="bg-white border border-gray-100 p-5 rounded-xl text-center shadow-sm hover:shadow-md transition-shadow group">
-                        <div className="mx-auto w-12 h-12 rounded-full bg-blue-50 flex items-center justify-center text-primary mb-3 group-hover:scale-110 transition-transform">
-                          <fac.icon className="w-6 h-6" />
-                        </div>
-                        <h4 className="font-semibold text-sm text-foreground">
-                          {fac.name}
-                        </h4>
-                      </div>
-                    )}
-                  </FadeIn>
-                ))}
+                      )}
+                    </FadeIn>
+                  );
+                })}
               </div>
             </div>
           </div>
