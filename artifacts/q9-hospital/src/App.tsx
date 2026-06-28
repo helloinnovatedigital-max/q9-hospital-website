@@ -35,7 +35,7 @@ import hospitalBuildingImg from "@assets/Gemini_Generated_Image_ayu0nqayu0nqayu0
 import doctorsBannerImg from "@assets/WhatsApp_Image_2026-06-11_at_10.07.41_PM_(1)_1782627205462.jpeg";
 import ambulanceImg from "@assets/WhatsApp_Image_2026-06-12_at_10.10.10_AM_1782627205462.jpeg";
 import xrayImg from "@assets/WhatsApp_Image_2026-06-28_at_1.25.50_PM_1782633888645.jpeg";
-import otImg from "@assets/WhatsApp_Image_2026-06-28_at_1.26.05_PM_1782633888645.jpeg";
+import otImg from "@assets/WhatsApp_Image_2026-06-28_at_1.26.05_PM_1782634175239.jpeg";
 import icuImg from "@assets/WhatsApp_Image_2026-06-28_at_1.25.57_PM_1782634106653.jpeg";
 import medicalShopImg from "@assets/WhatsApp_Image_2026-06-28_at_1.25.49_PM_1782633888646.jpeg";
 import liftImg from "@assets/WhatsApp_Image_2026-06-28_at_1.26.04_PM_1782633888645.jpeg";
