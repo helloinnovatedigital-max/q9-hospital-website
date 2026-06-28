@@ -1,0 +1,88 @@
+Create a premium, modern, single-page responsive website for **Q9 Multi Specialty Hospital** using only HTML, CSS, and JavaScript.
+
+Requirements:
+
+* Static website (no backend)
+* Mobile-first responsive
+* Fast loading
+* SEO-friendly
+* Professional healthcare design
+* Blue, white, grey, and red theme
+* Sticky navigation
+* Smooth scrolling
+* Modular, clean code ready for Cloudflare Pages
+
+Sections:
+
+* Home
+* About
+* Doctors
+* Treatments & Services
+* Contact
+
+Hero:
+
+* Hospital logo and banner
+* **Q9 Multi Specialty Hospital**
+* Motto: **Your Health, Our Priority**
+* Two CTA buttons:
+
+  * 📞 Call Now
+  * 💬 Book Appointment on WhatsApp
+
+About:
+
+* Professional hospital introduction
+* Mission
+* Hospital image
+
+Doctors:
+Create responsive doctor cards or a modern responsive table with the following details:
+
+* Dr. B. Sonam Varma – MD Gen & Endocrinologist – 9 AM–12 PM
+* Dr. B. Pradeep Kalyan – General Surgeon & Diabetic Foot Care – 12 PM–1 PM
+* Dr. L. Sri Chandan – General & ENT – 5 PM–8:30 PM
+* Dr. Rohith – M.S Orthopedic Surgeon – 4 PM–7 PM
+* Dr. D. Vasu Babu – Interventional Cardiologist – 5 PM–6 PM
+* Dr. L. Pavan Kumar – M.S Orthopedic Surgeon – 3 PM–4 PM
+* Dr. Saranya Guru – Gynecologist Obstetrics – 6 PM–7 PM
+* Dr. R.L. Praveen – Gastroenterologist – 2 PM–3 PM & 5 PM–6:30 PM
+* Dr. T. Suresh Naik – Dermatologist (Skin) – 9:30 AM–10:30 AM
+* Dr. Leela – Gynecologist Obstetrics – 10 AM–12 PM
+* Dr. L. Avinash – Pediatrician – 4 PM–6 PM
+* Dr. Manasa – Neurologist
+* Dr. K. Sandeep Reddy – Urologist & Andrologist
+* Dr. Ch. Anusha – General Physician – 9 AM–3 PM
+* Dr. V. Kanaka Apparao – MD Pulmonary Medicine – 5 PM–9 PM
+* Dr. A. Sudhir – Dental (MDS) – 6 PM–8 PM
+* Dr. M. Balaji – Psychologist – 5 PM–8 PM
+* Dr. Hindu Priya – Physiotherapy – 1 PM–2 PM
+* Dr. Y. Suresh – Physiotherapy – 4 PM–10 PM
+* Dr. L.S. Naidu – Managing Director – Full Time
+
+Treatments & Services:
+
+Specialists:
+General Medicine, Diabetology, Orthopedic, Nephrology, Physiotherapy, Cardiology, ENT, Dermatology (Skin), Gastroenterology, General Surgery, Gynecology, Pediatrics, Psychology.
+
+Services:
+OPD Services, ICU, Operation Theatre, X-Ray, ECG, Laboratory, Oxygen Supply to All Beds, Medical Shop, Ambulance, Lift Available, Home Services.
+
+Display services in premium responsive cards with medical icons.
+
+Contact:
+Q9 Multi Specialty Hospital
+Sriram Nagar, Opp. GVMC Park, Lankelapalem, Anakapalli District, Andhra Pradesh
+
+Phone:
+76720 21224
+77020 21224
+
+Include:
+
+* Embedded Google Maps
+* Floating WhatsApp button
+* Floating Call button
+* Footer with logo and "Your Health, Our Priority"
+
+Use placeholder images where required. The website should look modern, premium, clean, and trustworthy with soft shadows, rounded cards, and professional spacing.
