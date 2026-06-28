@@ -376,16 +376,22 @@ function AppContent() {
           <div className="absolute bottom-0 left-0 w-96 h-96 rounded-full opacity-10 blur-3xl" style={{ background: "radial-gradient(circle, hsl(0,65%,55%), transparent 70%)" }} />
 
           {/* Emergency badge - top right corner */}
-          <motion.div
+          <motion.a
+            href="tel:7672021224"
             initial={{ opacity: 0, x: 40 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ delay: 0.8, duration: 0.5 }}
-            className="absolute top-24 right-4 md:right-8 z-20 hidden lg:flex flex-col items-center gap-1 bg-accent text-white rounded-2xl px-4 py-3 shadow-2xl"
+            className="absolute top-24 right-4 md:right-8 z-20 hidden lg:flex flex-col items-center gap-1 bg-accent text-white rounded-2xl px-4 py-3 shadow-2xl hover:bg-red-700 transition-colors cursor-pointer"
+            data-testid="badge-emergency"
           >
             <span className="text-xs font-bold tracking-widest uppercase opacity-80">Emergency</span>
-            <span className="text-lg font-extrabold leading-none">24/7</span>
-            <span className="text-xs opacity-80">Always Open</span>
-          </motion.div>
+            <span className="text-xl font-extrabold leading-none">24/7</span>
+            <span className="flex items-center gap-1 text-sm font-bold mt-0.5">
+              <Phone className="w-3.5 h-3.5" />
+              76720 21224
+            </span>
+            <span className="text-xs opacity-70">Tap to Call</span>
+          </motion.a>
 
           <div className="container mx-auto px-4 md:px-6 flex-1 flex items-center pt-28 pb-12 lg:pt-32 lg:pb-20 relative z-10">
             <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 items-center w-full">
