@@ -414,7 +414,10 @@ function AppContent() {
                   transition={{ duration: 0.5, delay: 0.1 }}
                   className="flex items-center gap-3 mb-4"
                 >
-                  <img src={logoImg} alt="Q9 Logo" className="h-14 w-auto object-contain drop-shadow-xl" />
+                  <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900, fontSize: "2rem", lineHeight: 1, letterSpacing: "-0.02em" }}>
+                    <span style={{ color: "#0B5ED7" }}>Q</span><span style={{ color: "#E53935" }}>9</span>{" "}
+                    <span style={{ color: "#444444", fontWeight: 800 }}>HOSPITAL</span>
+                  </span>
                 </motion.div>
 
                 <motion.h1
