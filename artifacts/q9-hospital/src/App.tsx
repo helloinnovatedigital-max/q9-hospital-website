@@ -33,6 +33,7 @@ import {
 import { FaWhatsapp } from "react-icons/fa";
 import logoImg from "@assets/WhatsApp_Image_2026-06-28_at_9.41.51_AM_1782627205461.jpeg";
 import managerImg from "@assets/ChatGPT_Image_Jul_5,_2026,_04_24_11_PM_1783248890716.png";
+import mdImg from "@assets/WhatsApp_Image_2026-07-05_at_4.34.34_PM_1783249738191.jpeg";
 import hospitalBuildingImg from "@assets/Gemini_Generated_Image_ayu0nqayu0nqayu0_1782627205462.png";
 import doctorsBannerImg from "@assets/WhatsApp_Image_2026-06-11_at_10.07.41_PM_(1)_1782627205462.jpeg";
 import ambulanceImg from "@assets/WhatsApp_Image_2026-06-12_at_10.10.10_AM_1782627205462.jpeg";
@@ -682,8 +683,43 @@ function AppContent() {
               </FadeIn>
             </div>
 
+            {/* Leadership Cards */}
+            <div className="mt-16 flex flex-col gap-6">
+
+            {/* Managing Director Card */}
+            <FadeIn delay={0.15}>
+              <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-8 bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-3xl shadow-lg overflow-hidden">
+                {/* Photo */}
+                <div className="sm:w-56 shrink-0 flex items-center justify-center bg-gradient-to-b from-primary/10 to-blue-50 p-6 sm:p-0">
+                  <div className="w-40 h-40 sm:w-full sm:h-full rounded-2xl sm:rounded-none overflow-hidden shadow-md">
+                    <img
+                      src={mdImg}
+                      alt="Dr. L. S. Naidu – Managing Director"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+                {/* Text */}
+                <div className="flex-1 flex flex-col justify-center px-6 py-8 text-center sm:text-left">
+                  <span className="inline-block text-xs font-bold tracking-widest uppercase text-primary bg-primary/10 px-3 py-1 rounded-full mb-4 self-center sm:self-start">
+                    Hospital Leadership
+                  </span>
+                  <h3 className="text-2xl md:text-3xl font-extrabold text-foreground mb-1 tracking-tight">
+                    Dr. L. S. Naidu
+                  </h3>
+                  <p className="text-base font-semibold text-primary mb-2">
+                    Managing Director
+                  </p>
+                  <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
+                    <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
+                    <span className="text-sm text-muted-foreground">Q9 Multi Speciality Hospital</span>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
+
             {/* Hospital Manager Card */}
-            <FadeIn delay={0.2} className="mt-16">
+            <FadeIn delay={0.2}>
               <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-8 bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-3xl shadow-lg overflow-hidden">
                 {/* Photo */}
                 <div className="sm:w-56 shrink-0 flex items-center justify-center bg-gradient-to-b from-primary/10 to-blue-50 p-6 sm:p-0">
@@ -714,6 +750,7 @@ function AppContent() {
                 </div>
               </div>
             </FadeIn>
+            </div>{/* end Leadership Cards */}
           </div>
         </section>
 
