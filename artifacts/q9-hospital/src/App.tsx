@@ -32,6 +32,7 @@ import {
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import logoImg from "@assets/WhatsApp_Image_2026-06-28_at_9.41.51_AM_1782627205461.jpeg";
+import managerImg from "@assets/ChatGPT_Image_Jul_5,_2026,_04_24_11_PM_1783248890716.png";
 import hospitalBuildingImg from "@assets/Gemini_Generated_Image_ayu0nqayu0nqayu0_1782627205462.png";
 import doctorsBannerImg from "@assets/WhatsApp_Image_2026-06-11_at_10.07.41_PM_(1)_1782627205462.jpeg";
 import ambulanceImg from "@assets/WhatsApp_Image_2026-06-12_at_10.10.10_AM_1782627205462.jpeg";
@@ -681,6 +682,39 @@ function AppContent() {
                 <div className="absolute -top-4 -right-4 w-32 h-32 bg-primary/10 rounded-full blur-2xl pointer-events-none"></div>
               </FadeIn>
             </div>
+
+            {/* Hospital Manager Card */}
+            <FadeIn delay={0.2} className="mt-16">
+              <div className="flex flex-col sm:flex-row items-center sm:items-stretch gap-8 bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-3xl shadow-lg overflow-hidden">
+                {/* Photo */}
+                <div className="sm:w-56 shrink-0 flex items-center justify-center bg-gradient-to-b from-primary/10 to-blue-50 p-6 sm:p-0">
+                  <div className="w-40 h-40 sm:w-full sm:h-full rounded-2xl sm:rounded-none overflow-hidden shadow-md">
+                    <img
+                      src={managerImg}
+                      alt="Mr. S. Mahesh – Hospital Manager"
+                      className="w-full h-full object-cover object-top"
+                    />
+                  </div>
+                </div>
+
+                {/* Text */}
+                <div className="flex-1 flex flex-col justify-center px-6 py-8 text-center sm:text-left">
+                  <span className="inline-block text-xs font-bold tracking-widest uppercase text-primary bg-primary/10 px-3 py-1 rounded-full mb-4 self-center sm:self-start">
+                    Hospital Management
+                  </span>
+                  <h3 className="text-2xl md:text-3xl font-extrabold text-foreground mb-1 tracking-tight">
+                    Mr. S. Mahesh
+                  </h3>
+                  <p className="text-base font-semibold text-primary mb-2">
+                    Hospital Manager
+                  </p>
+                  <div className="flex items-center justify-center sm:justify-start gap-2 mt-1">
+                    <Building2 className="w-4 h-4 text-muted-foreground shrink-0" />
+                    <span className="text-sm text-muted-foreground">Q9 Multi Speciality Hospital</span>
+                  </div>
+                </div>
+              </div>
+            </FadeIn>
           </div>
         </section>
 
