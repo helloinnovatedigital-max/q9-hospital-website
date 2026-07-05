@@ -377,7 +377,6 @@ function AppContent() {
           )}
         </AnimatePresence>
       </header>
-
       <main>
         {/* Hero Section */}
         <section
@@ -432,7 +431,7 @@ function AppContent() {
                 >
                   <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900, fontSize: "2rem", lineHeight: 1, letterSpacing: "-0.02em" }}>
                     <span style={{ color: "#0B5ED7" }}>Q</span><span style={{ color: "#E53935" }}>9</span>{" "}
-                    <span style={{ color: "#444444", fontWeight: 800 }}>HOSPITAL</span>
+                    <span style={{ color: "#444444", fontWeight: 800 }} className="text-[#edc0c0]">HOSPITAL</span>
                   </span>
                 </motion.div>
 
@@ -971,7 +970,6 @@ function AppContent() {
           </div>
         </section>
       </main>
-
       {/* Footer */}
       <footer className="bg-slate-900 text-white pt-16 pb-8 border-t-4 border-primary">
         <div className="container mx-auto px-4 md:px-6">
@@ -1056,7 +1054,6 @@ function AppContent() {
           </div>
         </div>
       </footer>
-
       {/* Floating Action Buttons */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-4">
         <a
