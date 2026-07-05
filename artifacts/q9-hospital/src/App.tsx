@@ -738,7 +738,7 @@ function AppContent() {
                     Hospital Management
                   </span>
                   <h3 className="text-2xl md:text-3xl font-extrabold text-foreground mb-1 tracking-tight">
-                    Mr. S. Mahesh
+                    Mr. Suggu Mahesh Reddy
                   </h3>
                   <p className="text-base font-semibold text-primary mb-2">
                     Hospital Manager
