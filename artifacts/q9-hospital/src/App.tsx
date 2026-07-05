@@ -28,6 +28,7 @@ import {
   MapPin,
   Clock,
   ArrowUpRight,
+  CalendarDays,
 } from "lucide-react";
 import { FaWhatsapp } from "react-icons/fa";
 import logoImg from "@assets/WhatsApp_Image_2026-06-28_at_9.41.51_AM_1782627205461.jpeg";
@@ -56,77 +57,91 @@ const doctors = [
     name: "Dr. B. Sonam Varma",
     specialty: "MD Gen & Endocrinologist",
     timing: "9 AM–12 PM",
+    days: "Mon, Wed, Fri, Sat",
   },
   {
     name: "Dr. B. Pradeep Kalyan",
     specialty: "General Surgeon & Diabetic Foot Care",
     timing: "12 PM–1 PM",
+    days: "Tue, Thu",
   },
   {
     name: "Dr. L. Sri Chandan",
     specialty: "General & ENT",
     timing: "5 PM–8:30 PM",
+    days: "Everyday",
   },
   {
     name: "Dr. Rohith",
     specialty: "M.S Orthopedic Surgeon",
     timing: "4 PM–7 PM",
+    days: "Everyday",
   },
   {
     name: "Dr. D. Vasu Babu",
     specialty: "Interventional Cardiologist",
     timing: "5 PM–6 PM",
+    days: "Monday",
   },
   {
     name: "Dr. L. Pavan Kumar",
     specialty: "M.S Orthopedic Surgeon",
     timing: "3 PM–4 PM",
+    days: "Everyday",
   },
   {
     name: "Dr. Saranya Guru",
     specialty: "Gynecologist Obstetrics",
     timing: "6 PM–7 PM",
+    days: "Fri, Sat",
   },
   {
     name: "Dr. R.L. Praveen",
     specialty: "Gastroenterologist",
     timing: "2 PM–3 PM & 5 PM–6:30 PM",
+    days: "Everyday",
   },
   {
     name: "Dr. T. Suresh Naik",
     specialty: "Dermatologist (Skin)",
     timing: "9:30 AM–10:30 AM",
+    days: "Wednesday",
   },
   {
     name: "Dr. Leela",
     specialty: "Gynecologist Obstetrics",
     timing: "10 AM–12 PM",
+    days: "Wednesday",
   },
-  { name: "Dr. L. Avinash", specialty: "Pediatrician", timing: "4 PM–6 PM" },
-  { name: "Dr. Manasa", specialty: "Neurologist", timing: "By Appointment" },
+  { name: "Dr. L. Avinash", specialty: "Pediatrician", timing: "4 PM–6 PM", days: "Everyday" },
+  { name: "Dr. Manasa", specialty: "Neurologist", timing: "By Appointment", days: "" },
   {
     name: "Dr. K. Sandeep Reddy",
     specialty: "Urologist & Andrologist",
     timing: "By Appointment",
+    days: "",
   },
   {
     name: "Dr. Ch. Anusha",
     specialty: "General Physician",
     timing: "9 AM–3 PM",
+    days: "Everyday",
   },
   {
     name: "Dr. V. Kanaka Apparao",
     specialty: "MD Pulmonary Medicine",
     timing: "5 PM–9 PM",
+    days: "Sat, Sun",
   },
-  { name: "Dr. A. Sudhir", specialty: "Dental (MDS)", timing: "6 PM–8 PM" },
-  { name: "Dr. M. Balaji", specialty: "Psychologist", timing: "5 PM–8 PM" },
-  { name: "Dr. Hindu Priya", specialty: "Physiotherapy", timing: "1 PM–2 PM" },
-  { name: "Dr. Y. Suresh", specialty: "Physiotherapy", timing: "4 PM–10 PM" },
+  { name: "Dr. A. Sudhir", specialty: "Dental (MDS)", timing: "6 PM–8 PM", days: "Wed, Sat" },
+  { name: "Dr. M. Balaji", specialty: "Psychologist", timing: "5 PM–8 PM", days: "Everyday" },
+  { name: "Dr. Hindu Priya", specialty: "Physiotherapy", timing: "1 PM–2 PM", days: "Everyday" },
+  { name: "Dr. Y. Suresh", specialty: "Physiotherapy", timing: "4 PM–10 PM", days: "Everyday" },
   {
     name: "Dr. L.S. Naidu",
     specialty: "Managing Director",
     timing: "Full Time",
+    days: "Everyday",
   },
 ];
 
@@ -717,6 +732,12 @@ function AppContent() {
                         <Clock className="w-3.5 h-3.5" />
                         {doctor.timing}
                       </div>
+                      {doctor.days && (
+                        <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-blue-50 text-xs font-medium text-primary border border-blue-100 mt-2">
+                          <CalendarDays className="w-3.5 h-3.5" />
+                          <span className="text-muted-foreground font-normal">Consultation Days:</span>&nbsp;{doctor.days}
+                        </div>
+                      )}
                     </div>
                   </div>
                 </FadeIn>
