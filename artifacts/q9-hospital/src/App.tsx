@@ -145,6 +145,12 @@ const doctors = [
     timing: "Full Time",
     days: "Everyday",
   },
+  {
+    name: "Dr. M. Jagadeesh Kumar",
+    specialty: "General Surgery & Neurosurgery",
+    timing: "Mon 4 PM · Sat 2 PM",
+    days: "Mon, Sat",
+  },
 ];
 
 const specialties = [
@@ -1102,7 +1108,7 @@ function AppContent() {
           <span className="absolute right-full mr-4 bg-gray-900 text-white text-xs font-semibold px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap pointer-events-none">
             Call Emergency
           </span>
-          <Phone className="w-6 h-6" />
+          <Phone className="w-6 h-6" />1
         </a>
         <a
           href="https://wa.me/917702021224"
