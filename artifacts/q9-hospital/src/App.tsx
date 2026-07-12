@@ -35,7 +35,7 @@ import logoImg from "@assets/WhatsApp_Image_2026-06-28_at_9.41.51_AM_17826272054
 import managerImg from "@assets/ChatGPT_Image_Jul_5,_2026,_04_24_11_PM_1783248890716.png";
 import mdImg from "@assets/WhatsApp_Image_2026-07-05_at_4.34.34_PM_1783249738191.jpeg";
 import hospitalBuildingImg from "@assets/Gemini_Generated_Image_ayu0nqayu0nqayu0_1782627205462.png";
-import doctorsBannerImg from "@assets/WhatsApp_Image_2026-06-11_at_10.07.41_PM_(1)_1782627205462.jpeg";
+import doctorsBannerImg from "@assets/Untitled_design_1783855382339.png";
 import ambulanceImg from "@assets/WhatsApp_Image_2026-06-12_at_10.10.10_AM_1782627205462.jpeg";
 import xrayImg from "@assets/WhatsApp_Image_2026-06-28_at_1.25.50_PM_1782633888645.jpeg";
 import otImg from "@assets/WhatsApp_Image_2026-06-28_at_1.26.05_PM_1782634175239.jpeg";
