@@ -438,7 +438,7 @@ function AppContent() {
                 >
                   <span style={{ fontFamily: "'Montserrat', sans-serif", fontWeight: 900, fontSize: "2rem", lineHeight: 1, letterSpacing: "-0.02em" }}>
                     <span style={{ color: "#0B5ED7" }}>Q</span><span style={{ color: "#E53935" }}>9</span>{" "}
-                    <span style={{ color: "#444444", fontWeight: 800 }} className="text-[#edc0c0]">HOSPITAL</span>
+                    <span style={{ color: "#444444", fontWeight: 800 }} className="text-[#ff0000]">HOSPITAL</span>
                   </span>
                 </motion.div>
 
